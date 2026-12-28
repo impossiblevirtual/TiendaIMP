@@ -143,7 +143,15 @@
   $('backDetails').style.display=state.side==='back'?'':'none';
   $('frontBtn').classList.toggle('active',state.side==='front');
   $('backBtn').classList.toggle('active',state.side==='back');
-  $('collar').setAttribute('fill',$('detailColor').value);\n  $('frontLogo1').style.display=$('frontLogoVersion').value==='1'?'':'none';\n  $('frontLogo2').style.display=$('frontLogoVersion').value==='2'?'':'none';\n  $('backLogo1').style.display=$('backLogoVersion').value==='1'?'':'none';\n  $('backLogo2').style.display=$('backLogoVersion').value==='2'?'':'none';\n  $('frontLogo1').querySelector('path').setAttribute('fill',$('frontLogoColor').value);\n  $('frontLogo2').querySelector('path').setAttribute('fill',$('frontLogoColor').value);\n  $('backLogo1').querySelector('path').setAttribute('fill',$('backLogoColor').value);\n  $('backLogo2').querySelector('path').setAttribute('fill',$('backLogoColor').value);
+  $('collar').setAttribute('fill',$('detailColor').value);
+  $('frontLogo1').style.display=$('frontLogoVersion').value==='1'?'':'none';
+  $('frontLogo2').style.display=$('frontLogoVersion').value==='2'?'':'none';
+  $('backLogo1').style.display=$('backLogoVersion').value==='1'?'':'none';
+  $('backLogo2').style.display=$('backLogoVersion').value==='2'?'':'none';
+  $('frontLogo1').querySelector('path').setAttribute('fill',$('frontLogoColor').value);
+  $('frontLogo2').querySelector('path').setAttribute('fill',$('frontLogoColor').value);
+  $('backLogo1').querySelector('path').setAttribute('fill',$('backLogoColor').value);
+  $('backLogo2').querySelector('path').setAttribute('fill',$('backLogoColor').value);
  }
  ['bodyColor','sleeveColor','detailColor','teamName','sponsor','number','frontLogoColor','backLogoColor'].forEach(id=>$(id).addEventListener('input',update));\n  ['frontLogoVersion','backLogoVersion'].forEach(id=>$(id).addEventListener('change',update));
  $('frontBtn').addEventListener('click',()=>{state.side='front';update()});
