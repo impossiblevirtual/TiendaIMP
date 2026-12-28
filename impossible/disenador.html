@@ -42,12 +42,14 @@
    <path d="M153 170L287 170" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
    <text x="220" y="205" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" letter-spacing="3">IMPOSSIBLE</text>
    <g id="crestPlaceholder"><path d="M165 222L188 229 185 258Q177 270 165 276 153 270 145 258L142 229Z" fill="#081719" stroke="#fff" stroke-width="2"/><text x="165" y="252" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">ESC</text></g>
+   <text id="sponsorFront" x="220" y="300" text-anchor="middle" fill="#fff" font-size="13" font-weight="800"></text>
    <text id="frontNumber" x="220" y="350" text-anchor="middle" fill="#fff" font-size="66" font-weight="950" opacity=".9"></text>
   </g>
   <g id="backDetails" style="display:none">
    <text id="playerName" x="220" y="180" text-anchor="middle" fill="#fff" font-size="21" font-weight="900" letter-spacing="2">TU EQUIPO</text>
    <text id="backNumber" x="220" y="345" text-anchor="middle" fill="#fff" font-size="112" font-weight="950">10</text>
    <text x="220" y="405" text-anchor="middle" fill="#fff" font-size="10" font-weight="800" letter-spacing="3">IMPOSSIBLE</text>
+   <text id="sponsorBack" x="220" y="435" text-anchor="middle" fill="#fff" font-size="12" font-weight="800"></text>
   </g>
  </g>
  <path d="M139 65 L180 42 Q220 28 260 42 L301 65 391 111 353 211 307 190 307 444 Q220 467 133 444 L133 190 87 211 49 111Z" fill="none" stroke="#d9f3ef" stroke-opacity=".7" stroke-width="4"/>
@@ -78,6 +80,7 @@
  <div class="group"><h3>03 · Identidad del equipo</h3>
   <label class="upload">Subí el escudo o logo del equipo<input id="crestFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><p class="small">La imagen se utiliza solo en esta vista previa y no se guarda en el servidor.</p>
   <div class="field"><label for="teamName">Nombre del equipo / texto</label><input id="teamName" type="text" maxlength="18" placeholder="Ej. LOS PIBES"></div>
+  <div class="field"><label for="sponsor">Sponsor / publicidad</label><input id="sponsor" type="text" maxlength="24" placeholder="Ej. Nombre del sponsor"></div>
   <div class="field"><label for="number">Número de camiseta</label><input id="number" type="text" inputmode="numeric" maxlength="3" value="10"></div>
  </div>
  <div class="group"><h3>04 · Solicitar presupuesto</h3>
@@ -95,7 +98,7 @@
 <script>
 (() => {
  const $ = id => document.getElementById(id);
- const state = {side:'front',pattern:'stripes',crestData:null};
+ const state = {side:'front',pattern:'none',crestData:null};
  const patterns = {none:'none',stripes:'url(#pat-stripes)',diagonal:'url(#pat-diagonal)',dots:'url(#pat-dots)',geo:'url(#pat-geo)',camo:'url(#pat-camo)'};
  function update(){
   $('base').setAttribute('fill',$('bodyColor').value);
@@ -106,13 +109,16 @@
   $('frontNumber').textContent=$('number').value.trim();
   $('backNumber').textContent=$('number').value.trim()||'10';
   $('playerName').textContent=$('teamName').value.trim().toUpperCase()||'TU EQUIPO';
+  $('sponsorFront').textContent=$('sponsor').value.trim().toUpperCase();
+  $('sponsorBack').textContent=$('sponsor').value.trim().toUpperCase();
+  $('uploadedCrest').style.display=state.crestData&&state.side==='front'?'':'none';
   $('frontDetails').style.display=state.side==='front'?'':'none';
   $('backDetails').style.display=state.side==='back'?'':'none';
   $('frontBtn').classList.toggle('active',state.side==='front');
   $('backBtn').classList.toggle('active',state.side==='back');
   $('collar').setAttribute('fill',$('detailColor').value);
  }
- ['bodyColor','sleeveColor','detailColor','teamName','number'].forEach(id=>$(id).addEventListener('input',update));
+ ['bodyColor','sleeveColor','detailColor','teamName','sponsor','number'].forEach(id=>$(id).addEventListener('input',update));
  $('frontBtn').addEventListener('click',()=>{state.side='front';update()});
  $('backBtn').addEventListener('click',()=>{state.side='back';update()});
  document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const [a,c,d]=b.dataset.preset.split(',');$('bodyColor').value=a;$('sleeveColor').value=c;$('detailColor').value=d;update()}));
@@ -120,7 +126,7 @@
  $('crestFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>3*1024*1024){$('status').textContent='El archivo debe pesar menos de 3 MB.';e.target.value='';return}const reader=new FileReader();reader.onload=()=>{state.crestData=reader.result;$('uploadedCrest').setAttribute('href',state.crestData);$('uploadedCrest').style.display='';$('crestPlaceholder').style.display='none';$('status').textContent='Escudo agregado a la vista previa.'};reader.readAsDataURL(f)});
  function svgBlob(){const clone=$('shirt').cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.querySelector('#frontDetails').style.display='';clone.querySelector('#backDetails').style.display='';clone.querySelector('#backDetails').style.display=state.side==='back'?'':'none';clone.querySelector('#frontDetails').style.display=state.side==='front'?'':'none';return new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'})}
  $('downloadBtn').addEventListener('click',()=>{const url=URL.createObjectURL(svgBlob());const a=document.createElement('a');a.href=url;a.download='impossible-diseno-camiseta.svg';a.click();URL.revokeObjectURL(url);$('status').textContent='Diseño SVG descargado.'});
- $('whatsappBtn').addEventListener('click',()=>{const qty=Number($('quantity').value);if(!Number.isInteger(qty)||qty<10){$('status').textContent='El pedido mínimo es de 10 camisetas.';$('quantity').focus();return}const name=$('contactName').value.trim();if(!name){$('status').textContent='Completá tu nombre para enviar la consulta.';$('contactName').focus();return}const fileUrl=URL.createObjectURL(svgBlob());const link=document.createElement('a');link.href=fileUrl;link.download='impossible-diseno-camiseta.svg';link.click();URL.revokeObjectURL(fileUrl);const msg=['Hola, Impossible Indumentaria. Quiero cotizar este diseño de camiseta.','Adjunto el archivo SVG que se descargó automáticamente.','Nombre: '+name,'Equipo: '+($('teamName').value.trim()||'A confirmar'),'Cantidad: '+qty,'Color principal: '+$('bodyColor').value,'Color mangas: '+$('sleeveColor').value,'Color detalles: '+$('detailColor').value,'Textura: '+state.pattern,'Número: '+($('number').value.trim()||'Sin definir'),'Escudo: '+(state.crestData?'Adjunto el archivo por separado':'A confirmar'),'Vista: '+state.side,'La vista previa es orientativa.'].join('\n');window.open('https://wa.me/5492914710231?text='+encodeURIComponent(msg),'_blank','noopener')});
+ $('whatsappBtn').addEventListener('click',()=>{const qty=Number($('quantity').value);if(!Number.isInteger(qty)||qty<10){$('status').textContent='El pedido mínimo es de 10 camisetas.';$('quantity').focus();return}const name=$('contactName').value.trim();if(!name){$('status').textContent='Completá tu nombre para enviar la consulta.';$('contactName').focus();return}const fileUrl=URL.createObjectURL(svgBlob());const link=document.createElement('a');link.href=fileUrl;link.download='impossible-diseno-camiseta.svg';link.click();URL.revokeObjectURL(fileUrl);const msg=['Hola, Impossible Indumentaria. Quiero cotizar este diseño de camiseta.','Adjunto el archivo SVG que se descargó automáticamente.','Nombre: '+name,'Equipo: '+($('teamName').value.trim()||'A confirmar'),'Cantidad: '+qty,'Color principal: '+$('bodyColor').value,'Color mangas: '+$('sleeveColor').value,'Color detalles: '+$('detailColor').value,'Textura: '+state.pattern,'Número: '+($('number').value.trim()||'Sin definir'),'Sponsor: '+($('sponsor').value.trim()||'Sin definir'),'Escudo: '+(state.crestData?'Adjunto el archivo por separado':'A confirmar'),'Vista: '+state.side,'La vista previa es orientativa.'].join('\n');window.open('https://wa.me/5492914710231?text='+encodeURIComponent(msg),'_blank','noopener')});
  update();
 })();
 </script>
