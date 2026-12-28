@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071014">
+<meta name="description" content="Diseñá tu camiseta deportiva en Impossible Indumentaria. Personalizá colores, texturas, escudo y dorsal.">
+<title>Diseñá tu camiseta | Impossible Indumentaria</title>
+<style>
+:root{color-scheme:dark;--bg:#071014;--panel:#101c21;--line:#294047;--text:#f3f8f7;--muted:#a9bfbe;--aqua:#58dccd;--lime:#b8f36b;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#123c3a 0,transparent 34%),var(--bg);color:var(--text);line-height:1.5}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}a{color:inherit}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-weight:950;letter-spacing:.12em;text-decoration:none}.brand span{color:var(--aqua)}.back{color:var(--muted);text-decoration:none;font-size:.9rem}.intro{padding:38px 0 24px}.eyebrow{color:var(--aqua);font-size:.72rem;font-weight:900;letter-spacing:.17em;text-transform:uppercase}.intro h1{font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-.06em;line-height:.98;margin:12px 0}.intro p{color:var(--muted);max-width:680px;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:20px;align-items:start;padding-bottom:60px}.preview,.controls{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(21,43,48,.92),rgba(8,18,23,.96));box-shadow:0 22px 65px #0005}.preview{padding:18px;position:sticky;top:14px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.preview-head strong{font-size:.92rem}.toggle{display:flex;background:#071014;border:1px solid var(--line);padding:4px;border-radius:999px}.toggle button{border:0;background:transparent;color:var(--muted);padding:8px 13px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer}.toggle button.active{background:var(--aqua);color:#061311}.shirt-stage{min-height:460px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#244047 0,transparent 67%);overflow:hidden}.shirt-stage svg{width:min(100%,440px);height:auto;max-height:490px;filter:drop-shadow(0 22px 24px #0008)}.view-note{text-align:center;color:var(--muted);font-size:.78rem;margin:0}.controls{padding:22px}.controls h2{font-size:1.12rem;margin:0 0 16px}.group{padding:16px 0;border-top:1px solid var(--line)}.group:first-of-type{border-top:0;padding-top:0}.group h3{font-size:.86rem;margin:0 0 12px;color:#dcebea}.field{display:grid;gap:7px;margin:12px 0}.field label,.field-label{font-size:.78rem;color:var(--muted);font-weight:750}.field input[type=text],.field select{width:100%;background:#071014;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);font:inherit}.colors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.color{display:grid;gap:6px;font-size:.72rem;color:var(--muted)}.color input{width:100%;height:42px;padding:3px;background:#071014;border:1px solid var(--line);border-radius:8px}.swatches{display:flex;flex-wrap:wrap;gap:8px}.swatch{width:29px;height:29px;border-radius:50%;border:2px solid #ffffff55;cursor:pointer}.swatch:focus{outline:2px solid var(--aqua);outline-offset:2px}.patterns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pattern{padding:9px 5px;border:1px solid var(--line);border-radius:9px;background:#071014;color:var(--muted);font:inherit;font-size:.75rem;cursor:pointer}.pattern.active{border-color:var(--aqua);color:var(--aqua);background:#12302f}.upload{display:block;border:1px dashed #52716f;border-radius:10px;padding:12px;color:var(--muted);font-size:.8rem}.upload input{display:block;margin-top:8px;max-width:100%}.small{font-size:.75rem;color:var(--muted);margin:8px 0 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}.btn{border:1px solid var(--line);border-radius:10px;padding:13px 12px;text-align:center;text-decoration:none;font:inherit;font-weight:900;cursor:pointer;background:#102329;color:var(--text)}.btn.primary{background:var(--aqua);border-color:var(--aqua);color:#041210}.btn:disabled{opacity:.45;cursor:not-allowed}.fine{font-size:.75rem;color:var(--muted);margin-top:14px}.status{min-height:1.2em;color:var(--aqua);font-size:.8rem}.footer{border-top:1px solid var(--line);padding:20px 0 35px;color:var(--muted);font-size:.8rem}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.preview{position:relative;top:auto}.shirt-stage{min-height:370px}.shirt-stage svg{max-height:400px}.intro{padding-top:30px}}
+@media(max-width:430px){.wrap{width:calc(100% - 22px)}.preview,.controls{padding:14px;border-radius:14px}.shirt-stage{min-height:320px}.colors{gap:7px}.actions{grid-template-columns:1fr}.top{gap:10px}.back{font-size:.78rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a class="brand" href="./index.html">IMPOSSIBLE<span>.</span></a><a class="back" href="./index.html">← Volver a Impossible</a></header>
+<section class="intro"><div class="eyebrow">Diseñador 2D · Impossible Indumentaria</div><h1>Tu equipo.<br><span style="color:var(--aqua)">Tu diseño.</span></h1><p>Personalizá tu camiseta, probá combinaciones de colores y estampados y enviá tu idea para cotizar. El diseño es una referencia visual y se confirma antes de fabricar.</p></section>
+<main class="layout">
+<section class="preview" aria-label="Vista previa de camiseta">
+ <div class="preview-head"><strong>VISTA PREVIA</strong><div class="toggle"><button id="frontBtn" class="active" type="button">Frente</button><button id="backBtn" type="button">Espalda</button></div></div>
+ <div class="shirt-stage">
+ <svg id="shirt" viewBox="0 0 440 500" role="img" aria-label="Vista previa personalizable de camiseta deportiva">
+ <defs>
+  <clipPath id="shirtClip"><path d="M139 65 L180 42 Q220 28 260 42 L301 65 391 111 353 211 307 190 307 444 Q220 467 133 444 L133 190 87 211 49 111Z"/></clipPath>
+  <pattern id="pat-stripes" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M0 0V34" stroke="#fff" stroke-opacity=".22" stroke-width="13"/></pattern>
+  <pattern id="pat-diagonal" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M-7 7L7 -7M0 28L28 0M21 35L35 21" stroke="#fff" stroke-opacity=".22" stroke-width="7"/></pattern>
+  <pattern id="pat-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3" fill="#fff" fill-opacity=".25"/></pattern>
+  <pattern id="pat-geo" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M0 27L27 0 54 27 27 54Z" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5"/></pattern>
+  <pattern id="pat-camo" width="90" height="70" patternUnits="userSpaceOnUse"><path d="M4 8q20-18 33 5t-9 24Q4 44 4 8M52 36q19-18 34 0t-7 30q-24 5-27-30" fill="#fff" fill-opacity=".17"/></pattern>
+ </defs>
+ <g clip-path="url(#shirtClip)">
+  <path id="base" d="M139 65 L180 42 Q220 28 260 42 L301 65 391 111 353 211 307 190 307 444 Q220 467 133 444 L133 190 87 211 49 111Z" fill="#17252b"/>
+  <path id="leftSleeve" d="M139 65L87 91 49 111 87 211 133 190 158 105Z" fill="#58dccd"/>
+  <path id="rightSleeve" d="M301 65L353 91 391 111 353 211 307 190 282 105Z" fill="#58dccd"/>
+  <path id="torso" d="M158 82Q220 58 282 82L307 190 307 444Q220 467 133 444L133 190Z" fill="#17252b"/>
+  <rect id="texture" x="40" y="30" width="360" height="440" fill="url(#pat-stripes)"/>
+  <path d="M178 42Q220 62 262 42L251 69Q220 83 189 69Z" fill="#071014" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+  <path d="M49 111L87 211 133 190 133 444M391 111L353 211 307 190 307 444" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>
+  <g id="frontDetails">
+   <path d="M153 170L287 170" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+   <text x="220" y="205" text-anchor="middle" fill="#fff" font-size="11" font-weight="800" letter-spacing="3">IMPOSSIBLE</text>
+   <g id="crestPlaceholder"><path d="M165 222L188 229 185 258Q177 270 165 276 153 270 145 258L142 229Z" fill="#081719" stroke="#fff" stroke-width="2"/><text x="165" y="252" text-anchor="middle" fill="#fff" font-size="12" font-weight="900">ESC</text></g>
+   <text id="frontNumber" x="220" y="350" text-anchor="middle" fill="#fff" font-size="66" font-weight="950" opacity=".9"></text>
+  </g>
+  <g id="backDetails" style="display:none">
+   <text id="playerName" x="220" y="180" text-anchor="middle" fill="#fff" font-size="21" font-weight="900" letter-spacing="2">TU EQUIPO</text>
+   <text id="backNumber" x="220" y="345" text-anchor="middle" fill="#fff" font-size="112" font-weight="950">10</text>
+   <text x="220" y="405" text-anchor="middle" fill="#fff" font-size="10" font-weight="800" letter-spacing="3">IMPOSSIBLE</text>
+  </g>
+ </g>
+ <path d="M139 65 L180 42 Q220 28 260 42 L301 65 391 111 353 211 307 190 307 444 Q220 467 133 444 L133 190 87 211 49 111Z" fill="none" stroke="#d9f3ef" stroke-opacity=".7" stroke-width="4"/>
+ <image id="uploadedCrest" x="145" y="224" width="40" height="40" preserveAspectRatio="xMidYMid meet" style="display:none"/>
+ </svg>
+ </div><p class="view-note">Vista ilustrativa · Cambiá entre frente y espalda</p>
+</section>
+<section class="controls">
+ <h2>Personalizá tu camiseta</h2>
+ <div class="group"><h3>01 · Colores</h3>
+  <div class="colors">
+   <label class="color">Principal<input id="bodyColor" type="color" value="#17252b"></label>
+   <label class="color">Mangas<input id="sleeveColor" type="color" value="#58dccd"></label>
+   <label class="color">Cuello / detalles<input id="detailColor" type="color" value="#071014"></label>
+  </div>
+  <div class="field-label" style="margin-top:13px">Combinaciones rápidas</div>
+  <div class="swatches">
+   <button class="swatch" style="background:linear-gradient(135deg,#111 50%,#b8f36b 50%)" data-preset="#111111,#b8f36b,#111111" aria-label="Negro y lima"></button>
+   <button class="swatch" style="background:linear-gradient(135deg,#f5f5f5 50%,#161616 50%)" data-preset="#f5f5f5,#161616,#161616" aria-label="Blanco y negro"></button>
+   <button class="swatch" style="background:linear-gradient(135deg,#153e83 50%,#f3f3f3 50%)" data-preset="#153e83,#f3f3f3,#153e83" aria-label="Azul y blanco"></button>
+   <button class="swatch" style="background:linear-gradient(135deg,#8d1728 50%,#f5f0e8 50%)" data-preset="#8d1728,#f5f0e8,#8d1728" aria-label="Bordó y blanco"></button>
+   <button class="swatch" style="background:linear-gradient(135deg,#f0a51b 50%,#17252b 50%)" data-preset="#17252b,#f0a51b,#f0a51b" aria-label="Negro y amarillo"></button>
+  </div>
+ </div>
+ <div class="group"><h3>02 · Texturas y estampados</h3><div class="patterns">
+  <button class="pattern active" data-pattern="none" type="button">Liso</button><button class="pattern" data-pattern="stripes" type="button">Franjas</button><button class="pattern" data-pattern="diagonal" type="button">Diagonal</button><button class="pattern" data-pattern="dots" type="button">Puntos</button><button class="pattern" data-pattern="geo" type="button">Geométrico</button><button class="pattern" data-pattern="camo" type="button">Camuflado</button>
+ </div></div>
+ <div class="group"><h3>03 · Identidad del equipo</h3>
+  <label class="upload">Subí el escudo o logo del equipo<input id="crestFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><p class="small">La imagen se utiliza solo en esta vista previa y no se guarda en el servidor.</p>
+  <div class="field"><label for="teamName">Nombre del equipo / texto</label><input id="teamName" type="text" maxlength="18" placeholder="Ej. LOS PIBES"></div>
+  <div class="field"><label for="number">Número de camiseta</label><input id="number" type="text" inputmode="numeric" maxlength="3" value="10"></div>
+ </div>
+ <div class="group"><h3>04 · Solicitar presupuesto</h3>
+  <div class="field"><label for="contactName">Tu nombre</label><input id="contactName" type="text" maxlength="60" placeholder="Nombre y apellido"></div>
+  <div class="field"><label for="quantity">Cantidad de camisetas</label><input id="quantity" type="number" min="10" step="1" value="10"></div>
+  <p class="small">Pedido mínimo: 10 prendas. El precio y la viabilidad del diseño se confirman al cotizar.</p>
+ </div>
+ <div class="actions"><button class="btn" id="downloadBtn" type="button">Descargar diseño SVG</button><button class="btn primary" id="whatsappBtn" type="button">Enviar por WhatsApp ↗</button></div>
+ <p class="status" id="status" aria-live="polite"></p>
+ <p class="fine">La vista previa es orientativa. Impossible confirmará colores, ubicación de logos, disponibilidad de texturas y diseño final antes de producir.</p>
+</section>
+</main>
+<footer class="footer">IMPOSSIBLE INDUMENTARIA · Tu equipo, tu identidad.</footer>
+</div>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const state = {side:'front',pattern:'stripes',crestData:null};
+ const patterns = {none:'none',stripes:'url(#pat-stripes)',diagonal:'url(#pat-diagonal)',dots:'url(#pat-dots)',geo:'url(#pat-geo)',camo:'url(#pat-camo)'};
+ function update(){
+  $('base').setAttribute('fill',$('bodyColor').value);
+  $('torso').setAttribute('fill',$('bodyColor').value);
+  $('leftSleeve').setAttribute('fill',$('sleeveColor').value);
+  $('rightSleeve').setAttribute('fill',$('sleeveColor').value);
+  $('texture').setAttribute('fill',patterns[state.pattern]);
+  $('frontNumber').textContent=$('number').value.trim();
+  $('backNumber').textContent=$('number').value.trim()||'10';
+  $('playerName').textContent=$('teamName').value.trim().toUpperCase()||'TU EQUIPO';
+  $('frontDetails').style.display=state.side==='front'?'':'none';
+  $('backDetails').style.display=state.side==='back'?'':'none';
+  $('frontBtn').classList.toggle('active',state.side==='front');
+  $('backBtn').classList.toggle('active',state.side==='back');
+  const d=$('detailColor').value;
+  $('shirt').querySelector('g[clip-path] path:nth-of-type(1)')?.setAttribute('fill',d);
+  $('shirt').querySelector('g[clip-path] path:nth-of-type(2)')?.setAttribute('fill',d);
+ }
+ ['bodyColor','sleeveColor','detailColor','teamName','number'].forEach(id=>$(id).addEventListener('input',update));
+ $('frontBtn').addEventListener('click',()=>{state.side='front';update()});
+ $('backBtn').addEventListener('click',()=>{state.side='back';update()});
+ document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const [a,c,d]=b.dataset.preset.split(',');$('bodyColor').value=a;$('sleeveColor').value=c;$('detailColor').value=d;update()}));
+ document.querySelectorAll('[data-pattern]').forEach(b=>b.addEventListener('click',()=>{state.pattern=b.dataset.pattern;document.querySelectorAll('[data-pattern]').forEach(x=>x.classList.toggle('active',x===b));update()}));
+ $('crestFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(f.size>3*1024*1024){$('status').textContent='El archivo debe pesar menos de 3 MB.';e.target.value='';return}const reader=new FileReader();reader.onload=()=>{state.crestData=reader.result;$('uploadedCrest').setAttribute('href',state.crestData);$('uploadedCrest').style.display='';$('crestPlaceholder').style.display='none';$('status').textContent='Escudo agregado a la vista previa.'};reader.readAsDataURL(f)});
+ function svgBlob(){const clone=$('shirt').cloneNode(true);clone.setAttribute('xmlns','http://www.w3.org/2000/svg');clone.querySelector('#frontDetails').style.display='';clone.querySelector('#backDetails').style.display='';clone.querySelector('#backDetails').style.display=state.side==='back'?'':'none';clone.querySelector('#frontDetails').style.display=state.side==='front'?'':'none';return new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'})}
+ $('downloadBtn').addEventListener('click',()=>{const url=URL.createObjectURL(svgBlob());const a=document.createElement('a');a.href=url;a.download='impossible-diseno-camiseta.svg';a.click();URL.revokeObjectURL(url);$('status').textContent='Diseño SVG descargado.'});
+ $('whatsappBtn').addEventListener('click',()=>{const qty=Number($('quantity').value);if(!Number.isInteger(qty)||qty<10){$('status').textContent='El pedido mínimo es de 10 camisetas.';$('quantity').focus();return}const name=$('contactName').value.trim();if(!name){$('status').textContent='Completá tu nombre para enviar la consulta.';$('contactName').focus();return}const msg=['Hola, Impossible Indumentaria. Quiero cotizar este diseño de camiseta.','Nombre: '+name,'Equipo: '+($('teamName').value.trim()||'A confirmar'),'Cantidad: '+qty,'Color principal: '+$('bodyColor').value,'Color mangas: '+$('sleeveColor').value,'Color detalles: '+$('detailColor').value,'Textura: '+state.pattern,'Número: '+($('number').value.trim()||'Sin definir'),'Escudo: '+(state.crestData?'Adjunto el archivo por separado':'A confirmar'),'Vista: '+state.side,'La vista previa es orientativa.'].join('\n');window.open('https://wa.me/5492914710231?text='+encodeURIComponent(msg),'_blank','noopener')});
+ update();
+})();
+</script>
+</body>
+</html>
