@@ -36,7 +36,7 @@
   <path id="rightSleeve" d="M301 65L353 91 391 111 353 211 307 190 282 105Z" fill="#58dccd"/>
   <path id="torso" d="M158 82Q220 58 282 82L307 190 307 444Q220 467 133 444L133 190Z" fill="#17252b"/>
   <rect id="texture" x="40" y="30" width="360" height="440" fill="url(#pat-stripes)"/>
-  <path d="M178 42Q220 62 262 42L251 69Q220 83 189 69Z" fill="#071014" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+  <path id="collar" d="M178 42Q220 62 262 42L251 69Q220 83 189 69Z" fill="#071014" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
   <path d="M49 111L87 211 133 190 133 444M391 111L353 211 307 190 307 444" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="3"/>
   <g id="frontDetails">
    <path d="M153 170L287 170" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
@@ -110,9 +110,7 @@
   $('backDetails').style.display=state.side==='back'?'':'none';
   $('frontBtn').classList.toggle('active',state.side==='front');
   $('backBtn').classList.toggle('active',state.side==='back');
-  const d=$('detailColor').value;
-  $('shirt').querySelector('g[clip-path] path:nth-of-type(1)')?.setAttribute('fill',d);
-  $('shirt').querySelector('g[clip-path] path:nth-of-type(2)')?.setAttribute('fill',d);
+  $('collar').setAttribute('fill',$('detailColor').value);
  }
  ['bodyColor','sleeveColor','detailColor','teamName','number'].forEach(id=>$(id).addEventListener('input',update));
  $('frontBtn').addEventListener('click',()=>{state.side='front';update()});
