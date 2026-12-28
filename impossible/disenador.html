@@ -153,7 +153,8 @@
   $('backLogo1').querySelector('path').setAttribute('fill',$('backLogoColor').value);
   $('backLogo2').querySelector('path').setAttribute('fill',$('backLogoColor').value);
  }
- ['bodyColor','sleeveColor','detailColor','teamName','sponsor','number','frontLogoColor','backLogoColor'].forEach(id=>$(id).addEventListener('input',update));\n  ['frontLogoVersion','backLogoVersion'].forEach(id=>$(id).addEventListener('change',update));
+ ['bodyColor','sleeveColor','detailColor','teamName','sponsor','number','frontLogoColor','backLogoColor'].forEach(id=>$(id).addEventListener('input',update));
+  ['frontLogoVersion','backLogoVersion'].forEach(id=>$(id).addEventListener('change',update));
  $('frontBtn').addEventListener('click',()=>{state.side='front';update()});
  $('backBtn').addEventListener('click',()=>{state.side='back';update()});
  document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const [a,c,d]=b.dataset.preset.split(',');$('bodyColor').value=a;$('sleeveColor').value=c;$('detailColor').value=d;update()}));
